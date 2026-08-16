@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+
+<title>Integra Pet - Cuidado humanizado para seu pet</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Public+Sans:wght@600;700&display=swap" rel="stylesheet"/>
+
+<script id="tailwind-config">
+tailwind.config = {
+    darkMode: "class",
+
+    theme: {
+        extend: {
+
+            colors: {
+                "on-error": "#ffffff",
+                "inverse-primary": "#adc6ff",
+                "error": "#ba1a1a",
+                "surface-dim": "#d9dadb",
+                "tertiary-container": "#ca4a20",
+                "background": "#f8f9fa",
+                "surface-container-high": "#e7e8e9",
+                "on-tertiary-fixed": "#3a0a00",
+                "on-tertiary-fixed-variant": "#852300",
+                "surface-container": "#edeeef",
+                "on-tertiary": "#ffffff",
+                "error-container": "#ffdad6",
+                "surface-container-lowest": "#ffffff",
+                "on-primary-fixed": "#001a41",
+                "surface-container-low": "#f3f4f5",
+                "on-secondary": "#ffffff",
+                "surface-tint": "#005bc1",
+                "on-secondary-fixed": "#002107",
+                "primary-fixed-dim": "#adc6ff",
+                "surface-container-highest": "#e1e3e4",
+                "primary-fixed": "#d8e2ff",
+                "on-background": "#191c1d",
+                "inverse-surface": "#2e3132",
+                "on-primary-container": "#fefcff",
+                "on-tertiary-container": "#fffbff",
+                "on-primary-fixed-variant": "#004493",
+                "tertiary": "#a83206",
+                "outline": "#717786",
+                "on-error-container": "#93000a",
+                "on-secondary-fixed-variant": "#00531c",
+                "on-secondary-container": "#00732a",
+                "primary": "#0058bc",
+                "outline-variant": "#c1c6d7",
+                "secondary": "#006e28",
+                "surface-variant": "#e1e3e4",
+                "primary-container": "#0070eb",
+                "tertiary-fixed-dim": "#ffb59f",
+                "secondary-container": "#6ffb85",
+                "inverse-on-surface": "#f0f1f2",
+                "on-primary": "#ffffff",
+                "surface": "#f8f9fa",
+                "on-surface": "#191c1d",
+                "on-surface-variant": "#414755",
+                "secondary-fixed-dim": "#53e16f",
+                "tertiary-fixed": "#ffdbd0",
+                "surface-bright": "#f8f9fa",
+                "secondary-fixed": "#72fe88"
+            },
+
+            borderRadius: {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+
+            spacing: {
+                "margin-desktop": "64px",
+                "margin-mobile": "20px",
+                "gutter": "16px",
+                "base": "8px",
+                "stack-md": "12px",
+                "stack-sm": "4px",
+                "stack-lg": "24px"
+            },
+
+            fontFamily: {
+                "headline-md": ["Public Sans"],
+                "body-md": ["Atkinson Hyperlegible Next"],
+                "headline-lg-mobile": ["Public Sans"],
+                "body-lg": ["Atkinson Hyperlegible Next"],
+                "headline-lg": ["Public Sans"],
+                "label-bold": ["Atkinson Hyperlegible Next"],
+                "label-sm": ["Atkinson Hyperlegible Next"]
+            },
+
+            fontSize: {
+                "headline-md": [
+                    "24px",
+                    {
+                        "lineHeight": "32px",
+                        "fontWeight": "600"
+                    }
+                ],
+
+                "body-md": [
+                    "16px",
+                    {
+                        "lineHeight": "24px",
+                        "fontWeight": "400"
+                    }
+                ],
+
+                "headline-lg-mobile": [
+                    "26px",
+                    {
+                        "lineHeight": "32px",
+                        "fontWeight": "700"
+                    }
+                ],
+
+                "body-lg": [
+                    "18px",
+                    {
+                        "lineHeight": "28px",
+                        "fontWeight": "400"
+                    }
+                ],
+
+                "headline-lg": [
+                    "32px",
+                    {
+                        "lineHeight": "40px",
+                        "letterSpacing": "-0.02em",
+                        "fontWeight": "700"
+                    }
+                ],
+
+                "label-bold": [
+                    "14px",
+                    {
+                        "lineHeight": "20px",
+                        "letterSpacing": "0.02em",
+                        "fontWeight": "700"
+                    }
+                ],
+
+                "label-sm": [
+                    "12px",
+                    {
+                        "lineHeight": "16px",
+                        "fontWeight": "500"
+                    }
+                ]
+            }
+        }
+    }
+}
+</script>
+
+<style>
+
+body {
+    background-color: #f8f9fa;
+    color: #191c1d;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* =========================
+   ANIMAÇÕES
+========================= */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+
+        transition:
+            opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+            transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @keyframes float {
+
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-15px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes typing {
+
+        0%,
+        100% {
+            opacity: 0.3;
+            transform: translateY(0);
+        }
+
+        50% {
+            opacity: 1;
+            transform: translateY(-2px);
+        }
+    }
+
+    .typing-dot {
+        animation: typing 1.4s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(1) {
+        animation-delay: 0s;
+    }
+
+    .typing-dot:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .typing-dot:nth-child(3) {
+        animation-delay: 0.4s;
+    }
+}
+
+/* =========================
+   FAQ
+========================= */
+
+.faq-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease-out;
+}
+
+.faq-content.open {
+    grid-template-rows: 1fr;
+}
+
+.faq-inner {
+    overflow: hidden;
+}
+
+.faq-icon {
+    transition: transform 0.3s ease;
+}
+
+.faq-button[aria-expanded="true"] .faq-icon {
+    transform: rotate(180deg);
+}
+
+/* =========================
+   SCROLL SUAVE
+========================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* =========================
+   MENU MOBILE
+========================= */
+
+.mobile-menu {
+    display: none;
+}
+
+.mobile-menu.open {
+    display: block;
+}
+
+</style>
+
+</head>
+
+<body class="font-body-md text-body-md antialiased overflow-x-hidden">
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<nav class="bg-surface w-full top-0 sticky z-50 shadow-sm">
+
+    <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center h-20">
+
+        <!-- Logo -->
+
+        <a href="#inicio" class="flex items-center gap-4">
+
+            <img
+                alt="Logo Integra Pet"
+                class="h-10 w-10 object-contain rounded-full"
+                src="img/integrapet.png"
+            />
+
+            <span class="font-headline-md text-headline-md font-bold text-primary">
+                Integra Pet
+            </span>
+
+        </a>
+
+        <!-- Desktop Menu -->
+
+        <div class="hidden lg:flex items-center gap-6">
+
+            <a
+                class="text-primary border-b-2 border-primary pb-1 hover:text-primary transition-colors"
+                href="#inicio">
+                Início
+            </a>
+
+            <a
+                class="text-on-surface-variant hover:text-primary transition-colors"
+                href="#conteudos">
+                Conteúdos
+            </a>
+
+            <a
+                class="text-on-surface-variant hover:text-primary transition-colors"
+                href="#sobre">
+                Sobre nós
+            </a>
+
+            <a
+                class="text-on-surface-variant hover:text-primary transition-colors"
+                href="#denuncias">
+                Denúncias
+            </a>
+
+            <a
+                class="text-on-surface-variant hover:text-primary transition-colors"
+                href="#faq">
+                FAQ
+            </a>
+
+            <a
+                class="text-on-surface-variant hover:text-primary transition-colors"
+                href="#impacto">
+                Impacto
+            </a>
+
+        </div>
+
+        <!-- CTA -->
+
+        <a href="chatbot.html" class="hidden md:block">
+
+            <button
+                class="bg-tertiary text-on-tertiary px-6 py-3 rounded-full font-label-bold hover:shadow-md hover:scale-105 hover:bg-tertiary-container transition-all active:scale-95 shadow-sm duration-300">
+
+                Iniciar atendimento
+
+            </button>
+
+        </a>
+
+        <!-- Mobile button -->
+
+        <button
+            id="mobile-menu-button"
+            class="lg:hidden text-primary"
+            aria-label="Abrir menu">
+
+            <span class="material-symbols-outlined text-3xl">
+                menu
+            </span>
+
+        </button>
+
+    </div>
+
+    <!-- Mobile Menu -->
+
+    <div
+        id="mobile-menu"
+        class="mobile-menu lg:hidden bg-surface border-t border-outline-variant">
+
+        <div class="px-6 py-5 flex flex-col gap-4">
+
+            <a href="#inicio" class="text-on-surface font-bold">
+                Início
+            </a>
+
+            <a href="#conteudos" class="text-on-surface-variant">
+                Conteúdos
+            </a>
+
+            <a href="#sobre" class="text-on-surface-variant">
+                Sobre nós
+            </a>
+
+            <a href="#denuncias" class="text-on-surface-variant">
+                Denúncias
+            </a>
+
+            <a href="#faq" class="text-on-surface-variant">
+                FAQ
+            </a>
+
+            <a href="#impacto" class="text-on-surface-variant">
+                Impacto
+            </a>
+
+            <a
+                href="chatbot.html"
+                class="bg-tertiary text-on-tertiary px-5 py-3 rounded-full text-center font-bold">
+
+                Iniciar atendimento
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<main>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section
+    class="relative pt-16 pb-24 overflow-hidden"
+    id="inicio">
+
+    <div
+        class="absolute inset-0 bg-gradient-to-br from-surface to-primary-fixed-dim opacity-30 -z-10">
+    </div>
+
+    <div
+        class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+        <!-- Texto -->
+
+        <div class="space-y-stack-lg z-10 reveal">
+
+            <span
+                class="inline-block px-4 py-2 bg-primary-fixed text-on-primary-fixed rounded-full font-label-bold text-sm tracking-wide">
+
+                Iniciativa de Saúde Pública
+
+            </span>
+
+            <h1
+                class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background">
+
+                Cuidado humanizado para seu pet, apoio completo para você.
+
+            </h1>
+
+            <p
+                class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+
+                Informação confiável para tutores sobre zoonoses, guarda responsável, biossegurança doméstica e cuidados com os animais.
+
+            </p>
+
+            <div class="flex flex-wrap gap-4 pt-4">
+
+                <a href="chatbot.html">
+
+                    <button
+                        class="bg-tertiary text-on-tertiary px-8 py-4 rounded-full font-label-bold hover:shadow-lg hover:scale-105 hover:bg-tertiary-container transition-all active:scale-95 shadow-md flex items-center gap-2 h-14 duration-300 group">
+
+                        <span>
+                            Iniciar atendimento
+                        </span>
+
+                        <span
+                            class="material-symbols-outlined group-hover:translate-x-1 transition-transform">
+
+                            arrow_forward
+
+                        </span>
+
+                    </button>
+
+                </a>
+
+                <a href="#conteudos">
+
+                    <button
+                        class="bg-surface text-primary border border-outline-variant px-8 py-4 rounded-full font-label-bold hover:bg-surface-container hover:shadow-md hover:scale-105 transition-all active:scale-95 flex items-center gap-2 h-14 duration-300">
+
+                        <span class="material-symbols-outlined">
+                            menu_book
+                        </span>
+
+                        <span>
+                            Conhecer conteúdos
+                        </span>
+
+                    </button>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Imagem -->
+
+        <div
+            class="relative w-full aspect-square md:aspect-auto md:h-[500px] rounded-xl overflow-hidden shadow-2xl flex items-center justify-center bg-surface-container-lowest reveal">
+
+            <div
+                class="absolute inset-0 bg-gradient-to-tr from-secondary-container/20 to-primary-fixed/20">
+            </div>
+
+            <img
+                alt="Ilustração de veterinária cuidando de um gato"
+                class="object-cover w-full h-full p-8 animate-float"
+                src="img/integrapettexto.png"
+            />
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     CONTEÚDOS EDUCATIVOS
+========================================================= -->
+
+<section
+    class="py-24 bg-surface-container-lowest"
+    id="conteudos">
+
+    <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+
+        <!-- Título -->
+
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+
+            <span
+                class="text-primary font-label-bold uppercase tracking-wider">
+
+                Educação e prevenção
+
+            </span>
+
+            <h2
+                class="font-headline-md text-headline-md text-on-background mt-3 mb-4">
+
+                Informação para cuidar melhor
+
+            </h2>
+
+            <p class="text-on-surface-variant font-body-md">
+
+                Conheça os principais temas relacionados à saúde animal,
+                prevenção de zoonoses e segurança dentro de casa.
+
+            </p>
+
+        </div>
+
+
+        <!-- Cards -->
+
+        <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+
+
+            <!-- =================================================
+                 ESPOROTRICOSE
+            ================================================== -->
+
+            <article
+                class="bg-surface rounded-xl p-8 border border-outline-variant shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group reveal">
+
+                <div
+                    class="absolute top-0 right-0 w-32 h-32 bg-primary-fixed rounded-bl-full -z-10 group-hover:scale-125 transition-transform duration-500">
+                </div>
+
+                <span
+                    class="material-symbols-outlined text-4xl text-primary mb-5 block">
+
+                    pets
+
+                </span>
+
+                <h3
+                    class="font-headline-md text-lg font-bold text-on-background mb-3">
+
+                    Esporotricose
+
+                </h3>
+
+                <p class="text-on-surface-variant">
+
+                    A esporotricose é uma zoonose causada por fungos do gênero
+                    <i>Sporothrix</i>. Em gatos, pode provocar feridas na pele
+                    que não cicatrizam facilmente e exige acompanhamento
+                    veterinário.
+
+                </p>
+
+                <div class="mt-5 pt-5 border-t border-outline-variant">
+
+                    <p class="text-sm text-on-surface-variant">
+
+                        <strong class="text-on-surface">
+                            Prevenção:
+                        </strong>
+
+                        evitar contato direto com lesões, utilizar equipamentos
+                        de proteção durante o manejo e procurar atendimento
+                        veterinário diante de sinais suspeitos.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- =================================================
+                 LEISHMANIOSE
+            ================================================== -->
+
+            <article
+                class="bg-surface rounded-xl p-8 border border-outline-variant shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group reveal"
+                style="transition-delay:100ms;">
+
+                <div
+                    class="absolute top-0 right-0 w-32 h-32 bg-secondary-container rounded-bl-full -z-10 group-hover:scale-125 transition-transform duration-500">
+                </div>
+
+                <span
+                    class="material-symbols-outlined text-4xl text-secondary mb-5 block">
+
+                    bug_report
+
+                </span>
+
+                <h3
+                    class="font-headline-md text-lg font-bold text-on-background mb-3">
+
+                    Leishmaniose
+
+                </h3>
+
+                <p class="text-on-surface-variant">
+
+                    A leishmaniose é uma doença transmitida por insetos
+                    conhecidos como flebotomíneos. Pode afetar animais e
+                    pessoas e apresenta importância para a saúde pública.
+
+                </p>
+
+                <div class="mt-5 pt-5 border-t border-outline-variant">
+
+                    <p class="text-sm text-on-surface-variant">
+
+                        <strong class="text-on-surface">
+                            Prevenção:
+                        </strong>
+
+                        reduzir a exposição aos vetores, manter o ambiente
+                        limpo e buscar orientação dos serviços de saúde e
+                        profissionais veterinários.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- =================================================
+                 RAIVA
+            ================================================== -->
+
+            <article
+                class="bg-surface rounded-xl p-8 border border-outline-variant shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group reveal"
+                style="transition-delay:200ms;">
+
+                <div
+                    class="absolute top-0 right-0 w-32 h-32 bg-tertiary-fixed rounded-bl-full -z-10 group-hover:scale-125 transition-transform duration-500">
+                </div>
+
+                <span
+                    class="material-symbols-outlined text-4xl text-tertiary mb-5 block">
+
+                    vaccines
+
+                </span>
+
+                <h3
+                    class="font-headline-md text-lg font-bold text-on-background mb-3">
+
+                    Raiva
+
+                </h3>
+
+                <p class="text-on-surface-variant">
+
+                    A raiva é uma doença viral grave que pode atingir mamíferos,
+                    incluindo seres humanos. A transmissão ocorre principalmente
+                    por meio da saliva de animais infectados.
+
+                </p>
+
+                <div class="mt-5 pt-5 border-t border-outline-variant">
+
+                    <p class="text-sm text-on-surface-variant">
+
+                        <strong class="text-on-surface">
+                            Prevenção:
+                        </strong>
+
+                        manter a vacinação dos animais em dia e evitar contato
+                        com animais desconhecidos ou que apresentem
+                        comportamento anormal.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- =================================================
+                 LEPTOSPIROSE
+            ================================================== -->
+
+            <article
+                class="bg-surface rounded-xl p-8 border border-outline-variant shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group reveal"
+                style="transition-delay:300ms;">
+
+                <div
+                    class="absolute top-0 right-0 w-32 h-32 bg-primary-fixed rounded-bl-full -z-10 group-hover:scale-125 transition-transform duration-500">
+                </div>
+
+                <span
+                    class="material-symbols-outlined text-4xl text-primary mb-5 block">
+
+                    water_damage
+
+                </span>
+
+                <h3
+                    class="font-headline-md text-lg font-bold text-on-background mb-3">
+
+                    Leptospirose
+
+                </h3>
+
+                <p class="text-on-surface-variant">
+
+                    A leptospirose é causada por bactérias do gênero
+                    <i>Leptospira</i> e pode estar relacionada ao contato com
+                    água ou ambientes contaminados pela urina de animais
+                    infectados.
+
+                </p>
+
+                <div class="mt-5 pt-5 border-t border-outline-variant">
+
+                    <p class="text-sm text-on-surface-variant">
+
+                        <strong class="text-on-surface">
+                            Prevenção:
+                        </strong>
+
+                        evitar contato com água potencialmente contaminada,
+                        controlar roedores e manter ambientes domésticos
+                        higienizados.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- =================================================
+                 GUARDA RESPONSÁVEL
+            ================================================== -->
+
+            <article
+                class="bg-surface rounded-xl p-8 border border-outline-variant shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group reveal"
+                style="transition-delay:400ms;">
+
+                <div
+                    class="absolute top-0 right-0 w-32 h-32 bg-secondary-container rounded-bl-full -z-10 group-hover:scale-125 transition-transform duration-500">
+                </div>
+
+                <span
+                    class="material-symbols-outlined text-4xl text-secondary mb-5 block">
+
+                    favorite
+
+                </span>
+
+                <h3
+                    class="font-headline-md text-lg font-bold text-on-background mb-3">
+
+                    Guarda Responsável
+
+                </h3>
+
+                <p class="text-on-surface-variant">
+
+                    Ser responsável por um animal significa garantir cuidados
+                    que envolvem alimentação adequada, vacinação, higiene,
+                    segurança, acompanhamento veterinário e bem-estar.
+
+                </p>
+
+                <div class="mt-5 pt-5 border-t border-outline-variant">
+
+                    <p class="text-sm text-on-surface-variant">
+
+                        <strong class="text-on-surface">
+                            O que fazer:
+                        </strong>
+
+                        ofereça um ambiente seguro, alimentação adequada,
+                        cuidados preventivos e atenção às necessidades
+                        físicas e comportamentais do animal.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- =================================================
+                 BIOSSEGURANÇA DOMÉSTICA
+            ================================================== -->
+
+            <article
+                class="bg-surface rounded-xl p-8 border border-outline-variant shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group reveal"
+                style="transition-delay:500ms;">
+
+                <div
+                    class="absolute top-0 right-0 w-32 h-32 bg-tertiary-fixed rounded-bl-full -z-10 group-hover:scale-125 transition-transform duration-500">
+                </div>
+
+                <span
+                    class="material-symbols-outlined text-4xl text-tertiary mb-5 block">
+
+                    health_and_safety
+
+                </span>
+
+                <h3
+                    class="font-headline-md text-lg font-bold text-on-background mb-3">
+
+                    Biossegurança Doméstica
+
+                </h3>
+
+                <p class="text-on-surface-variant">
+
+                    Pequenos cuidados de higiene e manejo podem reduzir riscos
+                    de transmissão de doenças dentro de casa e proteger tanto
+                    os animais quanto as pessoas.
+
+                </p>
+
+                <div class="mt-5 pt-5 border-t border-outline-variant">
+
+                    <p class="text-sm text-on-surface-variant">
+
+                        <strong class="text-on-surface">
+                            Boas práticas:
+                        </strong>
+
+                        higienize superfícies, lave as mãos após o contato com
+                        animais, mantenha utensílios limpos e siga orientações
+                        de profissionais de saúde.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     SOBRE NÓS
+========================================================= -->
+
+<section
+    class="py-24 bg-surface-container-low"
+    id="sobre">
+
+    <div
+        class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+
+        <div
+            class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+            <!-- Texto -->
+
+            <div class="space-y-6 reveal">
+
+                <span
+                    class="inline-block px-4 py-2 bg-secondary-container text-on-secondary-fixed-variant rounded-full font-label-bold">
+
+                    Sobre o projeto
+
+                </span>
+
+                <h2
+                    class="font-headline-lg-mobile md:font-headline-lg text-on-background">
+
+                    Quem somos?
+
+                </h2>
+
+                <p class="font-body-lg text-on-surface-variant">
+
+                    O Integra Pet é uma iniciativa voltada à educação em saúde
+                    animal e à prevenção de zoonoses. Nosso objetivo é tornar
+                    informações importantes mais acessíveis para tutores,
+                    ajudando a aproximar conhecimento, prevenção e cuidado.
+
+                </p>
+
+                <p class="font-body-md text-on-surface-variant">
+
+                    Reunimos conteúdos sobre esporotricose, leishmaniose,
+                    raiva, leptospirose, guarda responsável e biossegurança
+                    doméstica em um único espaço.
+
+                </p>
+
+                <p class="font-body-md text-on-surface-variant">
+
+                    Além dos conteúdos educativos, disponibilizamos um
+                    assistente virtual para orientar o usuário em dúvidas
+                    iniciais e indicar quando é importante procurar atendimento
+                    profissional ou serviços públicos.
+
+                </p>
+
+            </div>
+
+
+            <!-- Cards -->
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 reveal">
+
+                <div
+                    class="bg-surface rounded-2xl p-7 border border-outline-variant shadow-sm">
+
+                    <span
+                        class="material-symbols-outlined text-primary text-4xl mb-4">
+
+                        menu_book
+
+                    </span>
+
+                    <h3 class="font-bold text-lg mb-2">
+                        Informação
+                    </h3>
+
+                    <p class="text-sm text-on-surface-variant">
+                        Conteúdo educativo em linguagem simples e acessível.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="bg-surface rounded-2xl p-7 border border-outline-variant shadow-sm">
+
+                    <span
+                        class="material-symbols-outlined text-secondary text-4xl mb-4">
+
+                        health_and_safety
+
+                    </span>
+
+                    <h3 class="font-bold text-lg mb-2">
+                        Prevenção
+                    </h3>
+
+                    <p class="text-sm text-on-surface-variant">
+                        Orientações para reduzir riscos e proteger pessoas e animais.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="bg-surface rounded-2xl p-7 border border-outline-variant shadow-sm">
+
+                    <span
+                        class="material-symbols-outlined text-tertiary text-4xl mb-4">
+
+                        groups
+
+                    </span>
+
+                    <h3 class="font-bold text-lg mb-2">
+                        Comunidade
+                    </h3>
+
+                    <p class="text-sm text-on-surface-variant">
+                        Incentivo à guarda responsável e à saúde coletiva.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="bg-surface rounded-2xl p-7 border border-outline-variant shadow-sm">
+
+                    <span
+                        class="material-symbols-outlined text-primary text-4xl mb-4">
+
+                        support_agent
+
+                    </span>
+
+                    <h3 class="font-bold text-lg mb-2">
+                        Orientação
+                    </h3>
+
+                    <p class="text-sm text-on-surface-variant">
+                        Apoio inicial para encontrar informações e serviços adequados.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     CHATBOT
+========================================================= -->
+
+<section
+    class="py-24 bg-surface-container-low overflow-hidden">
+
+    <div
+        class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+
+        <!-- Mockup -->
+
+        <div
+            class="order-2 lg:order-1 relative h-[600px] flex items-center justify-center reveal">
+
+            <div
+                class="absolute inset-0 bg-primary-fixed/40 rounded-full blur-3xl scale-150 animate-pulse"
+                style="animation-duration:4s;">
+            </div>
+
+
+            <div
+                class="glass-card rounded-[2rem] w-full max-w-sm h-[500px] shadow-2xl relative z-10 flex flex-col overflow-hidden border border-white/40">
+
+                <!-- Header -->
+
+                <div
+                    class="bg-primary px-6 py-4 flex items-center gap-3">
+
+                    <div
+                        class="w-10 h-10 rounded-full bg-white flex items-center justify-center overflow-hidden relative">
+
+                        <img
+                            alt="Avatar Integra Pet"
+                            class="w-full h-full object-cover z-10"
+                            src="img/integrapet.png"
+                        />
+
+                    </div>
+
+                    <div>
+
+                        <h4 class="text-on-primary font-bold text-sm">
+                            Assistente Integra Pet
+                        </h4>
+
+                        <span
+                            class="text-primary-fixed text-xs flex items-center gap-1">
+
+                            <span
+                                class="w-2 h-2 rounded-full bg-secondary-fixed block animate-pulse">
+                            </span>
+
+                            Online
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Mensagens -->
+
+                <div
+                    class="flex-1 p-6 flex flex-col gap-4 overflow-y-auto bg-surface/80"
+                    id="chat-messages">
+
+                    <div
+                        class="text-xs text-center text-outline mb-2">
+
+                        Hoje, 10:42
+
+                    </div>
+
+
+                    <!-- Typing -->
+
+                    <div
+                        class="flex gap-3 max-w-[85%] transition-opacity duration-500"
+                        id="typing-indicator">
+
+                        <div
+                            class="w-8 h-8 rounded-full bg-primary-container flex-shrink-0 flex items-center justify-center overflow-hidden">
+
+                            <img
+                                alt="Avatar"
+                                class="w-full h-full object-cover"
+                                src="img/integrapet.png"
+                            />
+
+                        </div>
+
+                        <div
+                            class="bg-white p-4 rounded-2xl rounded-tl-sm shadow-sm border border-outline-variant flex gap-1 items-center">
+
+                            <div class="w-2 h-2 bg-outline rounded-full typing-dot"></div>
+
+                            <div class="w-2 h-2 bg-outline rounded-full typing-dot"></div>
+
+                            <div class="w-2 h-2 bg-outline rounded-full typing-dot"></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Mensagem -->
+
+                    <div
+                        class="flex gap-3 max-w-[85%] opacity-0 h-0 overflow-hidden transition-all duration-500"
+                        id="bot-message">
+
+                        <div
+                            class="w-8 h-8 rounded-full bg-primary-container flex-shrink-0 flex items-center justify-center overflow-hidden">
+
+                            <img
+                                alt="Avatar"
+                                class="w-full h-full object-cover"
+                                src="img/integrapet.png"
+                            />
+
+                        </div>
+
+                        <div
+                            class="bg-white p-3 rounded-2xl rounded-tl-sm shadow-sm border border-outline-variant text-sm text-on-surface">
+
+                            Olá! Sou o assistente Integra Pet. Vamos cuidar do seu pet hoje?
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Opções -->
+
+                    <div
+                        class="flex flex-col gap-2 mt-4 ml-11 opacity-0 h-0 overflow-hidden transition-all duration-500 delay-300"
+                        id="bot-options">
+
+                        <a href="chatbot.html">
+
+                            <button
+                                class="bg-primary-fixed text-on-primary-fixed border border-primary-fixed-dim px-4 py-2 rounded-full text-sm text-left hover:bg-primary-container hover:text-on-primary-container hover:shadow-md hover:scale-[1.02] transition-all duration-300 shadow-sm">
+
+                                Sim, quero registrar um sintoma
+
+                            </button>
+
+                        </a>
+
+                        
+
+                        <a href="chatbot.html">
+
+                            <button
+                                class="bg-primary-fixed text-on-primary-fixed border border-primary-fixed-dim px-4 py-2 rounded-full text-sm text-left hover:bg-primary-container hover:text-on-primary-container hover:shadow-md hover:scale-[1.02] transition-all duration-300 shadow-sm">
+
+                                Dúvidas sobre medicamentos, vacinas, etc.
+
+                            </button>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div
+                    class="p-4 bg-white border-t border-outline-variant flex items-center gap-2">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Texto -->
+
+        <div
+            class="order-1 lg:order-2 space-y-stack-md reveal">
+
+            <h2
+                class="font-headline-lg-mobile md:font-headline-lg text-on-background">
+
+                Um assistente que entende você e seu pet.
+
+            </h2>
+
+            <p
+                class="font-body-lg text-body-lg text-on-surface-variant">
+
+                Nosso assistente virtual foi desenvolvido para ajudar o tutor
+                a encontrar informações de forma rápida e acessível.
+
+            </p>
+
+            <ul class="space-y-4 pt-4">
+
+                <li class="flex items-start gap-3">
+
+                    <span
+                        class="material-symbols-outlined text-secondary mt-1">
+
+                        check_circle
+
+                    </span>
+
+                    <span class="text-on-surface">
+
+                        Respostas baseadas em informações de saúde pública.
+
+                    </span>
+
+                </li>
+
+                <li class="flex items-start gap-3">
+
+                    <span
+                        class="material-symbols-outlined text-secondary mt-1">
+
+                        check_circle
+
+                    </span>
+
+                    <span class="text-on-surface">
+
+                        Linguagem acessível e fácil de compreender.
+
+                    </span>
+
+                </li>
+
+                <li class="flex items-start gap-3">
+
+                    <span
+                        class="material-symbols-outlined text-secondary mt-1">
+
+                        check_circle
+
+                    </span>
+
+                    <span class="text-on-surface">
+
+                        Orientação sobre quando procurar ajuda profissional.
+
+                    </span>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     DENÚNCIAS / CONTATO
+========================================================= -->
+
+<section
+    class="py-24 bg-surface"
+    id="denuncias">
+
+    <div
+        class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+
+
+        <!-- Cabeçalho -->
+
+        <div
+            class="text-center max-w-3xl mx-auto mb-16 reveal">
+
+            <span
+                class="inline-block px-4 py-2 bg-tertiary-fixed text-on-tertiary-fixed rounded-full font-label-bold">
+
+                Proteção animal
+
+            </span>
+
+            <h2
+                class="font-headline-lg-mobile md:font-headline-lg text-on-background mt-4 mb-4">
+
+                Denúncias de maus-tratos e abandono
+
+            </h2>
+
+            <p class="text-on-surface-variant font-body-lg">
+
+                Presenciou uma situação de maus-tratos, abandono ou violência
+                contra um animal? Procure os canais oficiais de denúncia e,
+                em situações de emergência, acione imediatamente as autoridades.
+
+            </p>
+
+        </div>
+
+
+        <!-- Cards -->
+
+        <div
+            class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+
+            <!-- SEPA -->
+
+            <div
+                class="bg-surface-container-lowest rounded-2xl p-8 border border-outline-variant shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 reveal">
+
+                <div
+                    class="w-14 h-14 rounded-full bg-primary-fixed flex items-center justify-center mb-5">
+
+                    <span class="material-symbols-outlined text-primary text-3xl">
+                        phone
+                    </span>
+
+                </div>
+
+                <h3 class="font-bold text-xl text-on-background mb-3">
+                    SEPA
+                </h3>
+
+                <p class="text-on-surface-variant mb-6">
+
+                    Para denúncias relacionadas a maus-tratos ou abandono,
+                    entre em contato com a SEPA pelos números:
+
+                </p>
+
+                <div class="space-y-3">
+
+                    <a
+                        href="tel:+5531998302954"
+                        class="flex items-center gap-2 text-primary font-bold hover:underline">
+
+                        <span class="material-symbols-outlined text-lg">
+                            call
+                        </span>
+
+                        (31) 99830-2954
+
+                    </a>
+
+                    <a
+                        href="tel:+5531982539153"
+                        class="flex items-center gap-2 text-primary font-bold hover:underline">
+
+                        <span class="material-symbols-outlined text-lg">
+                            call
+                        </span>
+
+                        (31) 98253-9153
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- 181 -->
+
+            <div
+                class="bg-surface-container-lowest rounded-2xl p-8 border border-outline-variant shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 reveal"
+                style="transition-delay:100ms;">
+
+                <div
+                    class="w-14 h-14 rounded-full bg-secondary-container flex items-center justify-center mb-5">
+
+                    <span class="material-symbols-outlined text-secondary text-3xl">
+                        lock
+                    </span>
+
+                </div>
+
+                <h3 class="font-bold text-xl text-on-background mb-3">
+                    Disque Denúncia — 181
+                </h3>
+
+                <p class="text-on-surface-variant mb-6">
+
+                    Canal de denúncia do Estado de Minas Gerais. O serviço
+                    permite realizar denúncias de forma sigilosa.
+
+                </p>
+
+                <a
+                    href="tel:181"
+                    class="inline-flex items-center gap-2 bg-secondary text-on-secondary px-5 py-3 rounded-full font-bold hover:shadow-md hover:scale-105 transition-all">
+
+                    <span class="material-symbols-outlined">
+                        phone
+                    </span>
+
+                    Ligar para 181
+
+                </a>
+
+            </div>
+
+
+
+            <!-- 190 -->
+
+            <div
+                class="bg-surface-container-lowest rounded-2xl p-8 border border-outline-variant shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 reveal"
+                style="transition-delay:200ms;">
+
+                <div
+                    class="w-14 h-14 rounded-full bg-tertiary-fixed flex items-center justify-center mb-5">
+
+                    <span class="material-symbols-outlined text-tertiary text-3xl">
+                        emergency
+                    </span>
+
+                </div>
+
+                <h3 class="font-bold text-xl text-on-background mb-3">
+                    Polícia Militar — 190
+                </h3>
+
+                <p class="text-on-surface-variant mb-6">
+
+                    Em casos flagrantes de violência contra o animal ou
+                    situações que exigem intervenção imediata, acione a
+                    Polícia Militar.
+
+                </p>
+
+                <a
+                    href="tel:190"
+                    class="inline-flex items-center gap-2 bg-tertiary text-on-tertiary px-5 py-3 rounded-full font-bold hover:shadow-md hover:scale-105 transition-all">
+
+                    <span class="material-symbols-outlined">
+                        emergency
+                    </span>
+
+                    Ligar para 190
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Aviso -->
+
+        <div
+            class="mt-10 bg-tertiary-fixed/40 border border-tertiary-fixed-dim rounded-xl p-6 flex gap-4 items-start reveal">
+
+            <span
+                class="material-symbols-outlined text-tertiary text-3xl">
+
+                info
+
+            </span>
+
+            <div>
+
+                <h3 class="font-bold text-on-background mb-1">
+                    Em situações de emergência
+                </h3>
+
+                <p class="text-on-surface-variant text-sm">
+
+                    Se a violência estiver acontecendo naquele momento ou
+                    houver risco imediato para o animal, priorize o contato
+                    com a Polícia Militar pelo número 190.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     IMPACTO SOCIAL
+========================================================= -->
+
+<section
+    class="py-24 bg-primary text-on-primary"
+    id="impacto">
+
+    <div
+        class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop text-center space-y-stack-lg reveal">
+
+        <h2 class="font-headline-lg text-headline-lg mb-6">
+            Nosso compromisso com a saúde pública
+        </h2>
+
+        <p
+            class="font-body-lg text-body-lg text-primary-fixed max-w-3xl mx-auto">
+
+            O Integra Pet busca contribuir para a educação em saúde,
+            prevenção de zoonoses, guarda responsável e redução de riscos
+            para animais e pessoas.
+
+        </p>
+
+
+        <div
+            class="flex flex-col md:flex-row justify-center gap-8 pt-8">
+
+
+            <div
+                class="bg-on-primary-fixed-variant/30 p-8 rounded-2xl backdrop-blur-sm border border-white/20 max-w-sm w-full hover:shadow-xl hover:-translate-y-2 hover:border-white/40 transition-all duration-300">
+
+                <span
+                    class="material-symbols-outlined text-5xl mb-4 text-secondary-container">
+
+                    health_and_safety
+
+                </span>
+
+                <h3 class="font-bold text-xl mb-2">
+                    ODS 3: Saúde e Bem-Estar
+                </h3>
+
+                <p class="text-primary-fixed-dim text-sm">
+
+                    Incentivando ações de prevenção e educação em saúde para
+                    proteger animais e seres humanos.
+
+                </p>
+
+            </div>
+
+
+            <div
+                class="bg-on-primary-fixed-variant/30 p-8 rounded-2xl backdrop-blur-sm border border-white/20 max-w-sm w-full hover:shadow-xl hover:-translate-y-2 hover:border-white/40 transition-all duration-300">
+
+                <span
+                    class="material-symbols-outlined text-5xl mb-4 text-tertiary-fixed-dim">
+
+                    diversity_3
+
+                </span>
+
+                <h3 class="font-bold text-xl mb-2">
+                    ODS 10: Redução das Desigualdades
+                </h3>
+
+                <p class="text-primary-fixed-dim text-sm">
+
+                    Ampliando o acesso à informação e orientação sobre saúde
+                    animal e prevenção de zoonoses.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FAQ
+========================================================= -->
+
+<section
+    class="py-24 bg-surface"
+    id="faq">
+
+    <div
+        class="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop reveal">
+
+        <h2
+            class="font-headline-md text-headline-md text-center text-on-background mb-12">
+
+            Perguntas Frequentes
+
+        </h2>
+
+
+        <div class="space-y-4">
+
+
+            <!-- FAQ 1 -->
+
+            <div
+                class="border border-outline-variant rounded-lg bg-surface-container-lowest overflow-hidden hover:border-primary/50 transition-colors duration-300">
+
+                <button
+                    aria-expanded="false"
+                    class="faq-button w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-surface-container-low transition-colors">
+
+                    <span class="font-bold text-on-surface">
+
+                        O que são zoonoses?
+
+                    </span>
+
+                    <span
+                        class="material-symbols-outlined text-outline faq-icon">
+
+                        expand_more
+
+                    </span>
+
+                </button>
+
+                <div class="faq-content">
+
+                    <div
+                        class="faq-inner px-6 pb-4 pt-2 text-on-surface-variant">
+
+                        Zoonoses são doenças ou infecções que podem ser
+                        transmitidas entre animais e seres humanos. Por isso,
+                        cuidados com a saúde animal também contribuem para a
+                        proteção da saúde pública.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FAQ 2 -->
+
+            <div
+                class="border border-outline-variant rounded-lg bg-surface-container-lowest overflow-hidden hover:border-primary/50 transition-colors duration-300">
+
+                <button
+                    aria-expanded="false"
+                    class="faq-button w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-surface-container-low transition-colors">
+
+                    <span class="font-bold text-on-surface">
+
+                        O tratamento da esporotricose é oferecido pela Prefeitura de BH?
+
+                    </span>
+
+                    <span
+                        class="material-symbols-outlined text-outline faq-icon">
+
+                        expand_more
+
+                    </span>
+
+                </button>
+
+                <div class="faq-content">
+
+                    <div
+                        class="faq-inner px-6 pb-4 pt-2 text-on-surface-variant">
+
+                        Existem serviços públicos relacionados ao controle e
+                        acompanhamento de zoonoses. O tutor deve procurar os
+                        canais oficiais do município para receber orientações
+                        atualizadas sobre atendimento e procedimentos.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FAQ 3 -->
+
+            <div
+                class="border border-outline-variant rounded-lg bg-surface-container-lowest overflow-hidden hover:border-primary/50 transition-colors duration-300">
+
+                <button
+                    aria-expanded="false"
+                    class="faq-button w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-surface-container-low transition-colors">
+
+                    <span class="font-bold text-on-surface">
+
+                        A esporotricose pode passar para humanos?
+
+                    </span>
+
+                    <span
+                        class="material-symbols-outlined text-outline faq-icon">
+
+                        expand_more
+
+                    </span>
+
+                </button>
+
+                <div class="faq-content">
+
+                    <div
+                        class="faq-inner px-6 pb-4 pt-2 text-on-surface-variant">
+
+                        Sim. A esporotricose é uma zoonose e pode ser transmitida
+                        de animais infectados para pessoas, especialmente por
+                        meio de arranhaduras, mordidas ou contato com lesões.
+                        Por isso, medidas de proteção e orientação profissional
+                        são importantes.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FAQ 4 -->
+
+            <div
+                class="border border-outline-variant rounded-lg bg-surface-container-lowest overflow-hidden hover:border-primary/50 transition-colors duration-300">
+
+                <button
+                    aria-expanded="false"
+                    class="faq-button w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-surface-container-low transition-colors">
+
+                    <span class="font-bold text-on-surface">
+
+                        O que devo fazer ao presenciar maus-tratos?
+
+                    </span>
+
+                    <span
+                        class="material-symbols-outlined text-outline faq-icon">
+
+                        expand_more
+
+                    </span>
+
+                </button>
+
+                <div class="faq-content">
+
+                    <div
+                        class="faq-inner px-6 pb-4 pt-2 text-on-surface-variant">
+
+                        Situações de maus-tratos podem ser denunciadas pelos
+                        canais apresentados na seção de denúncias. Em casos
+                        flagrantes de violência ou emergência, entre em contato
+                        com a Polícia Militar pelo 190.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FAQ 5 -->
+
+            <div
+                class="border border-outline-variant rounded-lg bg-surface-container-lowest overflow-hidden hover:border-primary/50 transition-colors duration-300">
+
+                <button
+                    aria-expanded="false"
+                    class="faq-button w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-surface-container-low transition-colors">
+
+                    <span class="font-bold text-on-surface">
+
+                        Como posso praticar a guarda responsável?
+
+                    </span>
+
+                    <span
+                        class="material-symbols-outlined text-outline faq-icon">
+
+                        expand_more
+
+                    </span>
+
+                </button>
+
+                <div class="faq-content">
+
+                    <div
+                        class="faq-inner px-6 pb-4 pt-2 text-on-surface-variant">
+
+                        Ofereça alimentação adequada, água, vacinação,
+                        acompanhamento veterinário, higiene, segurança,
+                        enriquecimento ambiental e atenção às necessidades
+                        físicas e comportamentais do animal.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer
+    class="bg-surface-container-highest w-full mt-stack-lg">
+
+    <div
+        class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-12 flex flex-col md:flex-row justify-between gap-gutter">
+
+
+        <div class="space-y-4">
+
+            <div class="flex items-center gap-3">
+
+                <img
+                    src="img/integrapet.png"
+                    alt="Logo Integra Pet"
+                    class="w-10 h-10 rounded-full"
+                />
+
+                <span
+                    class="font-headline-md text-headline-md font-bold text-on-surface">
+
+                    Integra Pet
+
+                </span>
+
+            </div>
+
+            <p
+                class="font-label-sm text-label-sm text-on-surface-variant max-w-sm">
+
+                Projeto de educação em saúde animal, prevenção de zoonoses,
+                guarda responsável e biossegurança doméstica.
+
+            </p>
+
+        </div>
+
+
+        <div
+            class="flex flex-col md:flex-row gap-6 md:gap-8 items-start md:items-center font-label-sm text-label-sm">
+
+            <a
+                class="text-on-surface-variant hover:underline hover:text-primary transition-all duration-300"
+                href="#conteudos">
+
+                Conteúdos
+
+            </a>
+
+            <a
+                class="text-on-surface-variant hover:underline hover:text-primary transition-all duration-300"
+                href="#sobre">
+
+                Sobre nós
+
+            </a>
+
+            <a
+                class="text-on-surface-variant hover:underline hover:text-primary transition-all duration-300"
+                href="#denuncias">
+
+                Denúncias
+
+            </a>
+
+            <a
+                class="text-on-surface-variant hover:underline hover:text-primary transition-all duration-300"
+                href="#faq">
+
+                FAQ
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div
+        class="border-t border-outline-variant text-center py-5 text-xs text-on-surface-variant">
+
+        © 2026 Integra Pet. Informação e educação para a saúde animal e coletiva.
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+/* =========================================================
+   FAQ ACCORDION
+========================================================= */
+
+document.querySelectorAll('.faq-button').forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        const content = button.nextElementSibling;
+
+        const isExpanded =
+            button.getAttribute('aria-expanded') === 'true';
+
+
+        /* Fecha todos os outros */
+
+        document.querySelectorAll('.faq-button').forEach(btn => {
+
+            if (btn !== button) {
+
+                btn.setAttribute(
+                    'aria-expanded',
+                    'false'
+                );
+
+                btn.nextElementSibling.classList.remove('open');
+
+            }
+
+        });
+
+
+        /* Abre/fecha o atual */
+
+        button.setAttribute(
+            'aria-expanded',
+            !isExpanded
+        );
+
+        content.classList.toggle(
+            'open'
+        );
+
+    });
+
+});
+
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+const mobileMenuButton =
+    document.getElementById('mobile-menu-button');
+
+const mobileMenu =
+    document.getElementById('mobile-menu');
+
+
+if (mobileMenuButton && mobileMenu) {
+
+    mobileMenuButton.addEventListener('click', () => {
+
+        mobileMenu.classList.toggle('open');
+
+    });
+
+
+    /* Fecha o menu ao clicar em algum link */
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+
+        link.addEventListener('click', () => {
+
+            mobileMenu.classList.remove('open');
+
+        });
+
+    });
+
+}
+
+
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+const prefersReducedMotion =
+    window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+
+if (!prefersReducedMotion) {
+
+    const observerOptions = {
+
+        root: null,
+
+        rootMargin: '0px',
+
+        threshold: 0.15
+
+    };
+
+
+    const observer =
+        new IntersectionObserver(
+            (entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add(
+                            'active'
+                        );
+
+                        observer.unobserve(
+                            entry.target
+                        );
+
+                    }
+
+                });
+
+            },
+            observerOptions
+        );
+
+
+    document
+        .querySelectorAll('.reveal')
+        .forEach(element => {
+
+            observer.observe(element);
+
+        });
+
+
+
+    /* =====================================================
+       CHATBOT SIMULATION
+    ===================================================== */
+
+    setTimeout(() => {
+
+        const typingIndicator =
+            document.getElementById(
+                'typing-indicator'
+            );
+
+        const botMessage =
+            document.getElementById(
+                'bot-message'
+            );
+
+        const botOptions =
+            document.getElementById(
+                'bot-options'
+            );
+
+
+        if (
+            typingIndicator &&
+            botMessage &&
+            botOptions
+        ) {
+
+            typingIndicator.style.opacity = '0';
+
+
+            setTimeout(() => {
+
+                typingIndicator.style.display =
+                    'none';
+
+
+                botMessage.classList.remove(
+                    'opacity-0',
+                    'h-0'
+                );
+
+
+                botOptions.classList.remove(
+                    'opacity-0',
+                    'h-0'
+                );
+
+            }, 500);
+
+        }
+
+    }, 2500);
+
+
+} else {
+
+
+    /* =====================================================
+       FALLBACK PARA REDUCED MOTION
+    ===================================================== */
+
+    document
+        .querySelectorAll('.reveal')
+        .forEach(element => {
+
+            element.classList.remove(
+                'reveal'
+            );
+
+        });
+
+
+    const typingIndicator =
+        document.getElementById(
+            'typing-indicator'
+        );
+
+    const botMessage =
+        document.getElementById(
+            'bot-message'
+        );
+
+    const botOptions =
+        document.getElementById(
+            'bot-options'
+        );
+
+
+    if (typingIndicator)
+        typingIndicator.style.display =
+            'none';
+
+
+    if (botMessage)
+        botMessage.classList.remove(
+            'opacity-0',
+            'h-0'
+        );
+
+
+    if (botOptions)
+        botOptions.classList.remove(
+            'opacity-0',
+            'h-0'
+        );
+
+}
+
+</script>
+
+</body>
+</html>
