@@ -1,0 +1,2392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Assistente Integra Pet</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Public+Sans:wght@600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <script>
+
+        tailwind.config = {
+
+            darkMode: "class",
+
+            theme: {
+
+                extend: {
+
+                    colors: {
+
+                        "background": "#f8f9fa",
+                        "surface": "#f8f9fa",
+                        "surface-container": "#edeeef",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-lowest": "#ffffff",
+
+                        "on-background": "#191c1d",
+                        "on-surface": "#191c1d",
+                        "on-surface-variant": "#414755",
+
+                        "primary": "#0058bc",
+                        "primary-container": "#0070eb",
+                        "primary-fixed": "#d8e2ff",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#001a41",
+
+                        "secondary": "#006e28",
+                        "secondary-container": "#6ffb85",
+                        "secondary-fixed": "#72fe88",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#00531c",
+
+                        "tertiary": "#a83206",
+                        "tertiary-container": "#ca4a20",
+                        "tertiary-fixed": "#ffdbd0",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#3a0a00",
+
+                        "outline": "#717786",
+                        "outline-variant": "#c1c6d7"
+
+                    },
+
+                    fontFamily: {
+
+                        "headline": ["Public Sans"],
+                        "body": ["Atkinson Hyperlegible Next"]
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+
+    <style>
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f8f9fa;
+            color: #191c1d;
+            font-family: "Atkinson Hyperlegible Next", sans-serif;
+        }
+
+
+        /* =========================
+           CHAT SCROLLBAR
+        ========================= */
+
+        #chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        #chat-messages::-webkit-scrollbar-thumb {
+            background: #c1c6d7;
+            border-radius: 999px;
+        }
+
+
+        /* =========================
+           CHAT BUBBLES
+        ========================= */
+
+        .message {
+
+            animation:
+                messageIn 0.3s ease-out;
+
+        }
+
+
+        @keyframes messageIn {
+
+            from {
+
+                opacity: 0;
+                transform: translateY(10px);
+
+            }
+
+            to {
+
+                opacity: 1;
+                transform: translateY(0);
+
+            }
+
+        }
+
+
+        /* =========================
+           BUTTON ANIMATION
+        ========================= */
+
+        .option-button {
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background-color 0.2s ease;
+
+        }
+
+        .option-button:hover {
+
+            transform: translateY(-2px);
+
+        }
+
+
+        /* =========================
+           FLOATING BACKGROUND
+        ========================= */
+
+        @keyframes float {
+
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+
+        }
+
+        .floating {
+
+            animation:
+                float 6s ease-in-out infinite;
+
+        }
+
+
+        /* =========================
+           TYPING DOTS
+        ========================= */
+
+        @keyframes typing {
+
+            0%,
+            100% {
+
+                opacity: 0.3;
+                transform: translateY(0);
+
+            }
+
+            50% {
+
+                opacity: 1;
+                transform: translateY(-2px);
+
+            }
+
+        }
+
+        .typing-dot {
+
+            animation:
+                typing 1.4s infinite ease-in-out;
+
+        }
+
+        .typing-dot:nth-child(2) {
+
+            animation-delay: 0.2s;
+
+        }
+
+        .typing-dot:nth-child(3) {
+
+            animation-delay: 0.4s;
+
+        }
+
+
+        /* =========================
+           FADE
+        ========================= */
+
+        .fade-in {
+
+            animation:
+                fadeIn 0.4s ease;
+
+        }
+
+        @keyframes fadeIn {
+
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="overflow-x-hidden">
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<nav class="bg-white sticky top-0 z-50 shadow-sm">
+
+    <div
+        class="max-w-7xl mx-auto px-5 md:px-16 h-20 flex items-center justify-between"
+    >
+
+        <!-- Logo -->
+
+        <a
+            href="index.html"
+            class="flex items-center gap-4"
+        >
+
+            <img
+                src="img/integrapet.png"
+                alt="Logo Integra Pet"
+                class="w-10 h-10 rounded-full object-contain"
+            >
+
+            <span
+                class="font-headline text-2xl font-bold text-primary"
+            >
+                Integra Pet
+            </span>
+
+        </a>
+
+
+        <!-- Desktop menu -->
+
+        <div
+            class="hidden md:flex items-center gap-7"
+        >
+
+            <a
+                href="index.html"
+                class="text-on-surface-variant hover:text-primary transition-colors"
+            >
+                Início
+            </a>
+
+            <a
+                href="index.html#conteudos"
+                class="text-on-surface-variant hover:text-primary transition-colors"
+            >
+                Conteúdos
+            </a>
+
+            <a
+                href="index.html#sobre"
+                class="text-on-surface-variant hover:text-primary transition-colors"
+            >
+                Sobre nós
+            </a>
+
+            <a
+                href="index.html#denuncias"
+                class="text-on-surface-variant hover:text-primary transition-colors"
+            >
+                Denúncias
+            </a>
+
+            <!-- NOVO: CONTATOS -->
+
+            <a
+                href="#contatos"
+                class="flex items-center gap-1 text-primary font-bold hover:text-primary-container transition-colors"
+            >
+
+                <span class="material-symbols-outlined text-lg">
+                    phone
+                </span>
+
+                Contatos
+
+            </a>
+
+        </div>
+
+
+        <!-- Back button -->
+
+        <a
+            href="index.html"
+            class="hidden sm:flex items-center gap-2 text-primary font-bold"
+        >
+
+            <span class="material-symbols-outlined">
+                arrow_back
+            </span>
+
+            Voltar
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section
+    class="relative py-14 md:py-20 overflow-hidden"
+>
+
+    <div
+        class="absolute inset-0 bg-gradient-to-br from-surface to-primary-fixed-dim opacity-30 -z-10"
+    ></div>
+
+
+    <div
+        class="max-w-7xl mx-auto px-5 md:px-16"
+    >
+
+        <div
+            class="text-center max-w-3xl mx-auto"
+        >
+
+            <span
+                class="inline-flex items-center gap-2 px-4 py-2 bg-primary-fixed text-on-primary-fixed rounded-full font-bold text-sm"
+            >
+
+                <span
+                    class="w-2 h-2 bg-secondary rounded-full animate-pulse"
+                ></span>
+
+                Assistente Integra Pet
+
+            </span>
+
+
+            <h1
+                class="font-headline text-3xl md:text-5xl font-bold mt-5 text-on-background"
+            >
+
+                Como podemos ajudar?
+
+            </h1>
+
+
+            <p
+                class="text-lg md:text-xl text-on-surface-variant mt-5"
+            >
+
+                Responda algumas perguntas e encontre orientações
+                sobre saúde, prevenção e cuidados com seu pet.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     CHAT
+========================================================= -->
+
+<section
+    class="pb-24"
+>
+
+    <div
+        class="max-w-7xl mx-auto px-5 md:px-16"
+    >
+
+        <div
+            class="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8 items-start"
+        >
+
+
+            <!-- CHAT WINDOW -->
+
+            <div
+                class="bg-white rounded-[2rem] shadow-xl border border-outline-variant overflow-hidden"
+            >
+
+                <!-- Chat Header -->
+
+                <div
+                    class="bg-primary px-6 py-5 flex items-center justify-between"
+                >
+
+                    <div
+                        class="flex items-center gap-4"
+                    >
+
+                        <div
+                            class="w-12 h-12 rounded-full bg-white flex items-center justify-center overflow-hidden"
+                        >
+
+                            <img
+                                src="img/integrapet.png"
+                                alt="Assistente Integra Pet"
+                                class="w-full h-full object-cover"
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <h2
+                                class="text-white font-bold"
+                            >
+                                Assistente Integra Pet
+                            </h2>
+
+                            <span
+                                class="text-primary-fixed text-sm flex items-center gap-2"
+                            >
+
+                                <span
+                                    class="w-2 h-2 bg-secondary-fixed rounded-full"
+                                ></span>
+
+                                Atendimento guiado
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        onclick="restartChat()"
+                        title="Reiniciar conversa"
+                        class="w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition"
+                    >
+
+                        <span class="material-symbols-outlined">
+                            refresh
+                        </span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- MESSAGES -->
+
+                <div
+                    id="chat-messages"
+                    class="h-[560px] overflow-y-auto p-5 md:p-8 bg-surface-container-low space-y-5"
+                >
+
+                </div>
+
+
+                <!-- INPUT -->
+
+                <div
+                    class="border-t border-outline-variant bg-white p-4"
+                >
+
+                    <div
+                        class="flex items-center gap-3 bg-surface-container rounded-full px-5 py-3"
+                    >
+
+                        <span
+                            class="material-symbols-outlined text-outline"
+                        >
+                            chat
+                        </span>
+
+                        <input
+                            id="fake-input"
+                            type="text"
+                            disabled
+                            placeholder="Escolha uma das opções acima..."
+                            class="flex-1 bg-transparent border-none outline-none text-sm disabled:cursor-not-allowed"
+                        >
+
+                    </div>
+
+
+                    <p
+                        class="text-xs text-outline text-center mt-3"
+                    >
+
+                        Este assistente utiliza respostas previamente elaboradas
+                        e não realiza diagnóstico.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SIDE INFORMATION -->
+
+            <aside
+                class="space-y-5"
+            >
+
+
+                <!-- Safety -->
+
+                <div
+                    class="bg-white rounded-2xl p-6 border border-outline-variant shadow-sm"
+                >
+
+                    <div
+                        class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center mb-4"
+                    >
+
+                        <span
+                            class="material-symbols-outlined text-primary"
+                        >
+                            health_and_safety
+                        </span>
+
+                    </div>
+
+
+                    <h3
+                        class="font-headline text-xl font-bold mb-2"
+                    >
+                        Orientação, não diagnóstico
+                    </h3>
+
+
+                    <p
+                        class="text-sm text-on-surface-variant"
+                    >
+
+                        O assistente apresenta informações educativas e
+                        orientações gerais. Ele não substitui uma avaliação
+                        feita por um médico-veterinário.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- Emergency -->
+
+                <div
+                    class="bg-tertiary-fixed/50 rounded-2xl p-6 border border-tertiary-fixed-dim"
+                >
+
+                    <div
+                        class="flex items-center gap-3 mb-3"
+                    >
+
+                        <span
+                            class="material-symbols-outlined text-tertiary text-3xl"
+                        >
+                            emergency
+                        </span>
+
+                        <h3
+                            class="font-bold text-lg"
+                        >
+                            Emergência
+                        </h3>
+
+                    </div>
+
+
+                    <p
+                        class="text-sm text-on-surface-variant mb-5"
+                    >
+
+                        Em situações de emergência ou maus-tratos,
+                        utilize os canais oficiais indicados abaixo.
+
+                    </p>
+
+
+                    <a
+                        href="tel:190"
+                        class="flex items-center justify-center gap-2 w-full bg-tertiary text-white rounded-full py-3 font-bold hover:bg-tertiary-container transition"
+                    >
+
+                        <span class="material-symbols-outlined">
+                            phone
+                        </span>
+
+                        Polícia Militar — 190
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- CONTACTS -->
+
+                <div
+                    id="contatos"
+                    class="bg-secondary-container/40 rounded-2xl p-6 border border-secondary-fixed"
+                >
+
+                    <div class="flex items-center gap-3 mb-4">
+
+                        <div
+                            class="w-11 h-11 rounded-full bg-white flex items-center justify-center"
+                        >
+
+                            <span
+                                class="material-symbols-outlined text-secondary"
+                            >
+                                contacts
+                            </span>
+
+                        </div>
+
+                        <h3
+                            class="font-bold text-lg"
+                        >
+                            Canais de contato
+                        </h3>
+
+                    </div>
+
+
+                    <!-- SAMUVet -->
+
+                    <div class="mb-5">
+
+                        <p class="font-bold text-on-surface">
+                            SAMUVet BH
+                        </p>
+
+                        <p class="text-xs text-on-surface-variant mb-2">
+                            Prefeitura de Belo Horizonte — Resgate de animais
+                        </p>
+
+                        <a
+                            href="tel:3128880000"
+                            class="flex items-center gap-2 text-primary font-bold hover:underline"
+                        >
+
+                            <span class="material-symbols-outlined text-lg">
+                                phone
+                            </span>
+
+                            (31) 2888-0000
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- PMMG -->
+
+                    <div class="mb-5">
+
+                        <p class="font-bold text-on-surface">
+                            Polícia Militar de Minas Gerais
+                        </p>
+
+                        <p class="text-xs text-on-surface-variant mb-2">
+                            Emergências e maus-tratos
+                        </p>
+
+                        <a
+                            href="tel:190"
+                            class="flex items-center gap-2 text-primary font-bold hover:underline"
+                        >
+
+                            <span class="material-symbols-outlined text-lg">
+                                phone
+                            </span>
+
+                            190
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- Disque Denúncia -->
+
+                    <div class="mb-5">
+
+                        <p class="font-bold text-on-surface">
+                            Disque-Denúncia Unificado
+                        </p>
+
+                        <p class="text-xs text-on-surface-variant mb-2">
+                            Canal de denúncias
+                        </p>
+
+                        <a
+                            href="tel:181"
+                            class="flex items-center gap-2 text-primary font-bold hover:underline"
+                        >
+
+                            <span class="material-symbols-outlined text-lg">
+                                phone
+                            </span>
+
+                            181
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- Polícia Ambiental -->
+
+                    <div>
+
+                        <p class="font-bold text-on-surface">
+                            Polícia Militar de Meio Ambiente
+                        </p>
+
+                        <p class="text-xs text-on-surface-variant mb-2">
+                            Atendimento e denúncias ambientais
+                        </p>
+
+                        <div class="space-y-1">
+
+                            <a
+                                href="tel:3131231600"
+                                class="flex items-center gap-2 text-primary font-bold hover:underline"
+                            >
+
+                                <span class="material-symbols-outlined text-lg">
+                                    phone
+                                </span>
+
+                                (31) 2123-1600
+
+                            </a>
+
+
+                            <a
+                                href="tel:3131231605"
+                                class="flex items-center gap-2 text-primary font-bold hover:underline"
+                            >
+
+                                <span class="material-symbols-outlined text-lg">
+                                    phone
+                                </span>
+
+                                (31) 2123-1605
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Return -->
+
+                <div
+                    class="bg-white rounded-2xl p-6 border border-outline-variant shadow-sm"
+                >
+
+                    <h3
+                        class="font-bold text-lg mb-2"
+                    >
+                        Precisa de outro tipo de ajuda?
+                    </h3>
+
+
+                    <p
+                        class="text-sm text-on-surface-variant mb-4"
+                    >
+
+                        Consulte também nossa página de denúncias
+                        e informações sobre proteção animal.
+
+                    </p>
+
+
+                    <a
+                        href="index.html#denuncias"
+                        class="flex items-center justify-center gap-2 w-full bg-secondary text-white rounded-full py-3 font-bold hover:shadow-md transition"
+                    >
+
+                        Ver denúncias
+
+                        <span class="material-symbols-outlined">
+                            arrow_forward
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer
+    class="bg-surface-container-highest"
+>
+
+    <div
+        class="max-w-7xl mx-auto px-5 md:px-16 py-10 flex flex-col md:flex-row justify-between gap-6"
+    >
+
+        <div>
+
+            <div
+                class="flex items-center gap-3 mb-3"
+            >
+
+                <img
+                    src="img/integrapet.png"
+                    alt="Integra Pet"
+                    class="w-9 h-9 rounded-full"
+                >
+
+                <span
+                    class="font-headline text-xl font-bold"
+                >
+                    Integra Pet
+                </span>
+
+            </div>
+
+            <p
+                class="text-sm text-on-surface-variant max-w-md"
+            >
+
+                Informação e educação para promover a saúde animal,
+                a prevenção de zoonoses e a guarda responsável.
+
+            </p>
+
+        </div>
+
+
+        <div
+            class="flex items-center"
+        >
+
+            <a
+                href="index.html"
+                class="text-primary font-bold hover:underline"
+            >
+
+                Voltar para o início
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="border-t border-outline-variant text-center py-5 text-xs text-on-surface-variant"
+    >
+
+        © 2026 Integra Pet. Informação e educação para a saúde animal e coletiva.
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+/*
+=============================================================
+  BANCO DE RESPOSTAS
+=============================================================
+*/
+
+const chat = document.getElementById("chat-messages");
+
+
+/*
+=============================================================
+  FUNÇÕES AUXILIARES
+=============================================================
+*/
+
+function scrollChat() {
+
+    chat.scrollTo({
+
+        top: chat.scrollHeight,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+function addBotMessage(text) {
+
+    const wrapper = document.createElement("div");
+
+    wrapper.className =
+        "flex gap-3 items-start message";
+
+    wrapper.innerHTML = `
+
+        <div
+            class="w-9 h-9 rounded-full bg-primary-container flex-shrink-0 overflow-hidden"
+        >
+
+            <img
+                src="img/integrapet.png"
+                alt="Integra Pet"
+                class="w-full h-full object-cover"
+            >
+
+        </div>
+
+        <div
+            class="bg-white rounded-2xl rounded-tl-sm p-4 shadow-sm border border-outline-variant max-w-[85%]"
+        >
+
+            <p class="text-sm md:text-base text-on-surface">
+                ${text}
+            </p>
+
+        </div>
+
+    `;
+
+    chat.appendChild(wrapper);
+
+    scrollChat();
+
+}
+
+
+function addUserMessage(text) {
+
+    const wrapper = document.createElement("div");
+
+    wrapper.className =
+        "flex justify-end message";
+
+    wrapper.innerHTML = `
+
+        <div
+            class="bg-primary text-white rounded-2xl rounded-tr-sm p-4 shadow-sm max-w-[80%]"
+        >
+
+            <p class="text-sm md:text-base">
+                ${text}
+            </p>
+
+        </div>
+
+    `;
+
+    chat.appendChild(wrapper);
+
+    scrollChat();
+
+}
+
+
+function addOptions(options) {
+
+    const container = document.createElement("div");
+
+    container.className =
+        "flex flex-col gap-2 ml-12 max-w-[85%] message";
+
+
+    options.forEach(option => {
+
+        const button = document.createElement("button");
+
+        button.className = `
+
+            option-button
+
+            w-full
+            text-left
+
+            px-4
+            py-3
+
+            rounded-xl
+
+            bg-primary-fixed
+            text-on-primary-fixed
+
+            border
+            border-primary-fixed-dim
+
+            font-bold
+            text-sm
+
+            hover:bg-primary-container
+            hover:text-white
+
+            shadow-sm
+
+        `;
+
+
+        button.innerHTML = `
+
+            <span class="flex items-center justify-between gap-3">
+
+                <span>
+                    ${option.label}
+                </span>
+
+                <span class="material-symbols-outlined text-lg">
+                    arrow_forward
+                </span>
+
+            </span>
+
+        `;
+
+
+        button.onclick = () => {
+
+            addUserMessage(option.label);
+
+            setTimeout(() => {
+
+                option.action();
+
+            }, 300);
+
+        };
+
+
+        container.appendChild(button);
+
+    });
+
+
+    chat.appendChild(container);
+
+    scrollChat();
+
+}
+
+
+function addBackButton() {
+
+    const container = document.createElement("div");
+
+    container.className =
+        "ml-12 message";
+
+
+    const button = document.createElement("button");
+
+    button.className = `
+
+        text-primary
+        text-sm
+        font-bold
+
+        flex
+        items-center
+        gap-2
+
+        hover:underline
+
+    `;
+
+
+    button.innerHTML = `
+
+        <span class="material-symbols-outlined text-lg">
+            arrow_back
+        </span>
+
+        Voltar ao início
+
+    `;
+
+
+    button.onclick = () => {
+
+        restartChat();
+
+    };
+
+
+    container.appendChild(button);
+
+    chat.appendChild(container);
+
+    scrollChat();
+
+}
+
+
+/*
+=============================================================
+  TELA INICIAL
+=============================================================
+*/
+
+function showHome() {
+
+    addBotMessage(
+
+        "Olá! Sou o assistente do Integra Pet. " +
+        "Posso ajudar você a encontrar informações sobre " +
+        "saúde animal, zoonoses, cuidados e prevenção. " +
+        "Escolha uma opção abaixo:"
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "🐱 Meu animal apresenta algum sintoma",
+            action: showSymptoms
+        },
+
+        {
+            label: "🦠 Quero saber sobre uma zoonose",
+            action: showZoonoses
+        },
+
+        {
+            label: "❤️ Quero saber sobre guarda responsável",
+            action: showResponsibleGuardianship
+        },
+
+        {
+            label: "🏠 Quero saber sobre biossegurança doméstica",
+            action: showBiosafety
+        },
+
+        {
+            label: "🚨 Estou em uma situação de emergência",
+            action: showEmergency
+        },
+
+        {
+            label: "📞 Quero entrar em contato com alguém",
+            action: showContacts
+        }
+
+    ]);
+
+}
+
+
+/*
+=============================================================
+  SINTOMAS
+=============================================================
+*/
+
+function showSymptoms() {
+
+    addBotMessage(
+
+        "Entendi. Para encontrar uma orientação mais próxima " +
+        "do que você está procurando, qual situação descreve melhor o que está acontecendo?"
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "Feridas ou lesões na pele",
+            action: showSkinLesions
+        },
+
+        {
+            label: "Mordida ou arranhão",
+            action: showBite
+        },
+
+        {
+            label: "Animal muito quieto ou diferente",
+            action: showWeakAnimal
+        },
+
+        {
+            label: "Vômitos ou diarreia",
+            action: showDigestive
+        },
+
+        {
+            label: "Animal teve contato com outro animal",
+            action: showAnimalContact
+        },
+
+        {
+            label: "Outro / não encontrei meu caso",
+            action: showVeterinary
+        }
+
+    ]);
+
+}
+
+
+/*
+=============================================================
+  FERIDAS
+=============================================================
+*/
+
+function showSkinLesions() {
+
+    addBotMessage(
+
+        "<strong>Feridas na pele</strong> podem ter diversas causas. " +
+        "Feridas que não cicatrizam, aumentam, apresentam secreção ou " +
+        "aparecem principalmente na região do rosto, patas ou orelhas " +
+        "merecem avaliação veterinária."
+
+    );
+
+
+    addBotMessage(
+
+        "Quando houver suspeita de esporotricose, evite manipular " +
+        "as lesões sem proteção adequada e não tente realizar " +
+        "tratamentos por conta própria."
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "Quero saber sobre esporotricose",
+            action: showSporotrichosis
+        },
+
+        {
+            label: "Meu animal está muito mal",
+            action: showEmergencyVeterinary
+        },
+
+        {
+            label: "Quero orientação veterinária",
+            action: showVeterinary
+        }
+
+    ]);
+
+
+    addBackButton();
+
+}
+
+
+/*
+=============================================================
+  MORDIDA
+=============================================================
+*/
+
+function showBite() {
+
+    addBotMessage(
+
+        "Mordidas e arranhões podem causar ferimentos e, dependendo " +
+        "do animal envolvido, podem representar risco de transmissão " +
+        "de doenças."
+
+    );
+
+
+    addBotMessage(
+
+        "Lave cuidadosamente o local com água e sabão e procure " +
+        "orientação de um serviço de saúde, especialmente quando " +
+        "houver suspeita de exposição à raiva."
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "Foi um animal desconhecido",
+            action: showRabiesRisk
+        },
+
+        {
+            label: "Foi meu próprio animal",
+            action: showOwnAnimalBite
+        },
+
+        {
+            label: "Preciso de atendimento urgente",
+            action: showEmergencyHuman
+        }
+
+    ]);
+
+
+    addBackButton();
+
+}
+
+
+/*
+=============================================================
+  ANIMAL DESCONHECIDO
+=============================================================
+*/
+
+function showRabiesRisk() {
+
+    addBotMessage(
+
+        "Quando uma pessoa é mordida ou arranhada por um animal " +
+        "desconhecido, é importante procurar um serviço de saúde " +
+        "para avaliar a necessidade de medidas contra a raiva."
+
+    );
+
+
+    addBotMessage(
+
+        "Evite tentar capturar ou manipular um animal desconhecido. " +
+        "Se for possível fazer isso com segurança, procure orientação " +
+        "dos serviços responsáveis pelo controle de zoonoses."
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "Quero saber mais sobre raiva",
+            action: showRabies
+        },
+
+        {
+            label: "Quero falar com um serviço",
+            action: showContacts
+        }
+
+    ]);
+
+
+    addBackButton();
+
+}
+
+
+/*
+=============================================================
+  ANIMAL PRÓPRIO
+=============================================================
+*/
+
+function showOwnAnimalBite() {
+
+    addBotMessage(
+
+        "Mesmo quando o animal é conhecido, mordidas e arranhões " +
+        "devem ser higienizados adequadamente. Verifique também " +
+        "se a vacinação do animal está atualizada."
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "A vacinação está atrasada",
+            action: showVaccination
+        },
+
+        {
+            label: "A ferida é profunda",
+            action: showEmergencyHuman
+        },
+
+        {
+            label: "Quero saber sobre guarda responsável",
+            action: showResponsibleGuardianship
+        }
+
+    ]);
+
+
+    addBackButton();
+
+}
+
+
+/*
+=============================================================
+  ANIMAL PROSTRADO
+=============================================================
+*/
+
+function showWeakAnimal() {
+
+    addBotMessage(
+
+        "Mudanças repentinas de comportamento, falta de apetite, " +
+        "fraqueza intensa ou dificuldade para respirar podem indicar " +
+        "que o animal precisa de avaliação profissional."
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "Está muito fraco ou não consegue levantar",
+            action: showEmergencyVeterinary
+        },
+
+        {
+            label: "Parou de comer",
+            action: showVeterinary
+        },
+
+        {
+            label: "Quero orientação",
+            action: showVeterinary
+        }
+
+    ]);
+
+
+    addBackButton();
+
+}
+
+
+/*
+=============================================================
+  DIGESTIVO
+=============================================================
+*/
+
+function showDigestive() {
+
+    addBotMessage(
+
+        "Vômitos e diarreia podem ocorrer por várias razões. " +
+        "Observe a frequência, duração e intensidade dos sintomas " +
+        "e procure atendimento veterinário se eles forem persistentes " +
+        "ou acompanhados de sinais de gravidade."
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "Está acontecendo muitas vezes",
+            action: showEmergencyVeterinary
+        },
+
+        {
+            label: "O animal está bem fora isso",
+            action: showVeterinary
+        },
+
+        {
+            label: "Não sei o que fazer",
+            action: showVeterinary
+        }
+
+    ]);
+
+
+    addBackButton();
+
+}
+
+
+/*
+=============================================================
+  CONTATO COM OUTRO ANIMAL
+=============================================================
+*/
+
+function showAnimalContact() {
+
+    addBotMessage(
+
+        "O contato com outros animais pode representar diferentes " +
+        "riscos dependendo da situação. Observe se houve mordida, " +
+        "arranhadura, contato com feridas ou contato com um animal " +
+        "que apresentava comportamento incomum."
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "Houve mordida ou arranhão",
+            action: showBite
+        },
+
+        {
+            label: "O outro animal parecia doente",
+            action: showVeterinary
+        },
+
+        {
+            label: "Quero saber sobre zoonoses",
+            action: showZoonoses
+        }
+
+    ]);
+
+
+    addBackButton();
+
+}
+
+
+/*
+=============================================================
+  ZOONOSES
+=============================================================
+*/
+
+function showZoonoses() {
+
+    addBotMessage(
+
+        "As zoonoses são doenças que podem ser transmitidas entre " +
+        "animais e seres humanos. Sobre qual delas você gostaria de saber?"
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "Esporotricose",
+            action: showSporotrichosis
+        },
+
+        {
+            label: "Leishmaniose",
+            action: showLeishmaniasis
+        },
+
+        {
+            label: "Raiva",
+            action: showRabies
+        },
+
+        {
+            label: "Leptospirose",
+            action: showLeptospirosis
+        }
+
+    ]);
+
+
+    addBackButton();
+
+}
+
+
+/*
+=============================================================
+  ESPOROTRICOSE
+=============================================================
+*/
+
+function showSporotrichosis() {
+
+    addBotMessage(
+
+        "<strong>Esporotricose</strong> é uma infecção causada por fungos " +
+        "do gênero <i>Sporothrix</i>. Em gatos, pode causar lesões na pele " +
+        "que podem não cicatrizar normalmente."
+
+    );
+
+
+    addBotMessage(
+
+        "Como existe possibilidade de transmissão para pessoas, " +
+        "o manejo de animais suspeitos deve ser realizado com cuidado " +
+        "e orientação profissional."
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "Quero saber como prevenir",
+            action: showSporotrichosisPrevention
+        },
+
+        {
+            label: "Meu gato tem feridas",
+            action: showSkinLesions
+        },
+
+        {
+            label: "Quero procurar atendimento",
+            action: showVeterinary
+        }
+
+    ]);
+
+
+    addBackButton();
+
+}
+
+
+function showSporotrichosisPrevention() {
+
+    addBotMessage(
+
+        "Durante a suspeita ou tratamento, siga as orientações do " +
+        "veterinário, evite contato desnecessário com lesões, utilize " +
+        "proteção adequada durante o manejo e mantenha o ambiente limpo."
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "Quero saber sobre biossegurança",
+            action: showBiosafety
+        },
+
+        {
+            label: "Quero voltar às zoonoses",
+            action: showZoonoses
+        }
+
+    ]);
+
+}
+
+
+/*
+=============================================================
+  LEISHMANIOSE
+=============================================================
+*/
+
+function showLeishmaniasis() {
+
+    addBotMessage(
+
+        "<strong>Leishmaniose</strong> é uma doença causada por parasitas " +
+        "do gênero <i>Leishmania</i> e transmitida por insetos conhecidos " +
+        "como flebotomíneos."
+
+    );
+
+
+    addBotMessage(
+
+        "A prevenção envolve medidas para reduzir o contato com os vetores " +
+        "e seguir as orientações dos serviços de saúde e profissionais veterinários."
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "Quero saber sobre prevenção",
+            action: showLeishmaniasisPrevention
+        },
+
+        {
+            label: "Quero voltar às zoonoses",
+            action: showZoonoses
+        }
+
+    ]);
+
+
+    addBackButton();
+
+}
+
+
+function showLeishmaniasisPrevention() {
+
+    addBotMessage(
+
+        "A prevenção pode envolver medidas ambientais, redução da exposição " +
+        "aos vetores e acompanhamento adequado do animal. Procure orientação " +
+        "veterinária para conhecer as medidas indicadas para sua região."
+
+    );
+
+
+    addBackButton();
+
+}
+
+
+/*
+=============================================================
+  RAIVA
+=============================================================
+*/
+
+function showRabies() {
+
+    addBotMessage(
+
+        "<strong>Raiva</strong> é uma doença viral grave que pode afetar " +
+        "mamíferos, incluindo seres humanos."
+
+    );
+
+
+    addBotMessage(
+
+        "A vacinação dos animais é uma das principais medidas de prevenção. " +
+        "Em caso de mordida ou arranhadura por animal suspeito ou desconhecido, " +
+        "a pessoa deve procurar um serviço de saúde."
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "Houve uma mordida ou arranhão",
+            action: showBite
+        },
+
+        {
+            label: "Quero saber sobre vacinação",
+            action: showVaccination
+        },
+
+        {
+            label: "Quero voltar às zoonoses",
+            action: showZoonoses
+        }
+
+    ]);
+
+
+    addBackButton();
+
+}
+
+
+/*
+=============================================================
+  LEPTOSPIROSE
+=============================================================
+*/
+
+function showLeptospirosis() {
+
+    addBotMessage(
+
+        "<strong>Leptospirose</strong> é uma doença causada por bactérias " +
+        "do gênero <i>Leptospira</i>. Ela pode estar associada ao contato " +
+        "com água ou ambientes contaminados pela urina de animais infectados."
+
+    );
+
+
+    addBotMessage(
+
+        "A prevenção inclui evitar contato com água potencialmente contaminada, " +
+        "controlar roedores e manter os ambientes limpos."
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "Quero saber sobre prevenção",
+            action: showLeptospirosisPrevention
+        },
+
+        {
+            label: "Quero voltar às zoonoses",
+            action: showZoonoses
+        }
+
+    ]);
+
+
+    addBackButton();
+
+}
+
+
+function showLeptospirosisPrevention() {
+
+    addBotMessage(
+
+        "Evite entrar em contato com água possivelmente contaminada, " +
+        "use proteção adequada durante a limpeza de áreas contaminadas " +
+        "e mantenha alimentos e lixo protegidos contra roedores."
+
+    );
+
+
+    addBackButton();
+
+}
+
+
+/*
+=============================================================
+  GUARDA RESPONSÁVEL
+=============================================================
+*/
+
+function showResponsibleGuardianship() {
+
+    addBotMessage(
+
+        "Guarda responsável significa assumir o compromisso de cuidar " +
+        "do animal durante toda a sua vida."
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "Alimentação e água",
+            action: showFood
+        },
+
+        {
+            label: "Vacinação",
+            action: showVaccination
+        },
+
+        {
+            label: "Higiene e ambiente",
+            action: showBiosafety
+        },
+
+        {
+            label: "Saúde e veterinário",
+            action: showVeterinary
+        }
+
+    ]);
+
+
+    addBackButton();
+
+}
+
+
+function showFood() {
+
+    addBotMessage(
+
+        "O animal deve ter acesso permanente a água limpa e receber " +
+        "alimentação adequada à sua espécie, idade e condição de saúde."
+
+    );
+
+
+    addBackButton();
+
+}
+
+
+function showVaccination() {
+
+    addBotMessage(
+
+        "A vacinação ajuda a proteger os animais contra diversas doenças. " +
+        "Mantenha o calendário vacinal atualizado conforme a orientação " +
+        "do médico-veterinário e dos serviços públicos de saúde."
+
+    );
+
+
+    addBackButton();
+
+}
+
+
+/*
+=============================================================
+  BIOSSEGURANÇA
+=============================================================
+*/
+
+function showBiosafety() {
+
+    addBotMessage(
+
+        "A biossegurança doméstica reúne medidas simples para reduzir " +
+        "o risco de transmissão de doenças dentro de casa."
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "Higiene das mãos",
+            action: showHandHygiene
+        },
+
+        {
+            label: "Limpeza do ambiente",
+            action: showCleaning
+        },
+
+        {
+            label: "Contato com animais doentes",
+            action: showSickAnimal
+        }
+
+    ]);
+
+
+    addBackButton();
+
+}
+
+
+function showHandHygiene() {
+
+    addBotMessage(
+
+        "Lave as mãos após manipular animais, alimentos, fezes, urina " +
+        "ou objetos utilizados pelos pets. A higiene das mãos é uma " +
+        "das formas mais simples de reduzir riscos."
+
+    );
+
+
+    addBackButton();
+
+}
+
+
+function showCleaning() {
+
+    addBotMessage(
+
+        "Mantenha pisos, superfícies, caixas de areia, comedouros e " +
+        "bebedouros limpos. Durante a limpeza de materiais potencialmente " +
+        "contaminados, utilize proteção adequada."
+
+    );
+
+
+    addBackButton();
+
+}
+
+
+function showSickAnimal() {
+
+    addBotMessage(
+
+        "Quando houver suspeita de uma doença transmissível, evite " +
+        "contato desnecessário com secreções, feridas, fezes ou urina " +
+        "e siga as orientações do profissional responsável."
+
+    );
+
+
+    addBackButton();
+
+}
+
+
+/*
+=============================================================
+  VETERINÁRIO
+=============================================================
+*/
+
+function showVeterinary() {
+
+    addBotMessage(
+
+        "Como este assistente utiliza informações predefinidas, " +
+        "não consigo avaliar situações que não estejam contempladas " +
+        "no fluxo."
+
+    );
+
+
+    addBotMessage(
+
+        "Para sintomas persistentes, dúvidas específicas ou qualquer " +
+        "situação que gere preocupação, procure um médico-veterinário."
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "É uma emergência",
+            action: showEmergencyVeterinary
+        },
+
+        {
+            label: "Quero voltar ao início",
+            action: restartChat
+        }
+
+    ]);
+
+
+    addBackButton();
+
+}
+
+
+/*
+=============================================================
+  EMERGÊNCIA VETERINÁRIA
+=============================================================
+*/
+
+function showEmergencyVeterinary() {
+
+    addBotMessage(
+
+        "Se o animal estiver em estado grave, com dificuldade para respirar, " +
+        "inconsciente, com sangramento intenso, convulsões ou outra alteração " +
+        "que represente risco imediato, procure atendimento veterinário de urgência."
+
+    );
+
+
+    addBotMessage(
+
+        "O Integra Pet não consegue avaliar a gravidade de um caso à distância. " +
+        "Em uma emergência veterinária, procure diretamente uma clínica, " +
+        "hospital veterinário ou serviço de resgate."
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "Ligar para o SAMUVet BH — (31) 2888-0000",
+            action: () => window.location.href = "tel:3128880000"
+        },
+
+        {
+            label: "Ver outros contatos",
+            action: showContacts
+        },
+
+        {
+            label: "Voltar ao início",
+            action: restartChat
+        }
+
+    ]);
+
+
+    addBackButton();
+
+}
+
+
+/*
+=============================================================
+  EMERGÊNCIA HUMANA
+=============================================================
+*/
+
+function showEmergencyHuman() {
+
+    addBotMessage(
+
+        "Se você sofreu uma mordida ou arranhadura e existe " +
+        "ferimento importante, procure um serviço de saúde para avaliação."
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "Quero saber sobre raiva",
+            action: showRabies
+        },
+
+        {
+            label: "Voltar ao início",
+            action: restartChat
+        }
+
+    ]);
+
+
+    addBackButton();
+
+}
+
+
+/*
+=============================================================
+  EMERGÊNCIA / MAUS-TRATOS
+=============================================================
+*/
+
+function showEmergency() {
+
+    addBotMessage(
+
+        "Se existe violência acontecendo neste momento ou risco imediato " +
+        "para um animal, priorize a segurança e procure os canais oficiais."
+
+    );
+
+
+    addBotMessage(
+
+        "<strong>Polícia Militar de Minas Gerais — 190</strong><br>" +
+        "Para emergências e situações de maus-tratos que necessitem " +
+        "de intervenção imediata."
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "Ligar para a Polícia Militar — 190",
+            action: () => window.location.href = "tel:190"
+        },
+
+        {
+            label: "Ver outros canais de denúncia",
+            action: showContacts
+        },
+
+        {
+            label: "Voltar ao início",
+            action: restartChat
+        }
+
+    ]);
+
+
+    addBackButton();
+
+}
+
+
+/*
+=============================================================
+  CONTATOS
+=============================================================
+*/
+
+function showContacts() {
+
+    addBotMessage(
+
+        "Confira abaixo os principais canais de atendimento e denúncia " +
+        "relacionados a emergências, resgate de animais e proteção animal:"
+
+    );
+
+
+    addBotMessage(
+
+        "<strong>SAMUVet BH — Prefeitura de Belo Horizonte</strong><br>" +
+        "Telefone/WhatsApp: (31) 2888-0000<br>" +
+        "Serviço de resgate de animais."
+
+    );
+
+
+    addBotMessage(
+
+        "<strong>Polícia Militar de Minas Gerais</strong><br>" +
+        "Telefone: 190<br>" +
+        "Emergências e situações de maus-tratos."
+
+    );
+
+
+    addBotMessage(
+
+        "<strong>Disque-Denúncia Unificado</strong><br>" +
+        "Telefone: 181<br>" +
+        "Canal para denúncias."
+
+    );
+
+
+    addBotMessage(
+
+        "<strong>Polícia Militar de Meio Ambiente</strong><br>" +
+        "(31) 2123-1600<br>" +
+        "(31) 2123-1605"
+
+    );
+
+
+    addOptions([
+
+        {
+            label: "Ligar para SAMUVet — (31) 2888-0000",
+            action: () => window.location.href = "tel:3128880000"
+        },
+
+        {
+            label: "Ligar para Polícia Militar — 190",
+            action: () => window.location.href = "tel:190"
+        },
+
+        {
+            label: "Ligar para Disque-Denúncia — 181",
+            action: () => window.location.href = "tel:181"
+        },
+
+        {
+            label: "Ligar para PM Meio Ambiente — (31) 2123-1600",
+            action: () => window.location.href = "tel:3131231600"
+        },
+
+        {
+            label: "Voltar ao início",
+            action: restartChat
+        }
+
+    ]);
+
+
+    addBackButton();
+
+}
+
+
+/*
+=============================================================
+  REINICIAR
+=============================================================
+*/
+
+function restartChat() {
+
+    chat.innerHTML = "";
+
+    setTimeout(() => {
+
+        showHome();
+
+    }, 100);
+
+}
+
+
+/*
+=============================================================
+  INICIAR
+=============================================================
+*/
+
+showHome();
+
+</script>
+
+
+</body>
+</html>
